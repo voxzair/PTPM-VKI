@@ -65,13 +65,11 @@ def check_login(login):
     if normalized_login in BLACKLIST:
         return "Логин находится в черном списке"
 
-   
     if login.startswith("+"):
         if not re.fullmatch(r"\+\d-\d{3}-\d{3}-\d{4}", login):
             return "Неверный формат телефона"
 
         return None
-
 
     if "@" in login:
         email_name = login.split("@", 1)[0].lower()
@@ -81,15 +79,15 @@ def check_login(login):
             return "Логин находится в черном списке"
 
         if not re.fullmatch(
-            r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+"
-            r"(?:\.[A-Za-z0-9-]+)+",
+            r"[A-Za-z0-9._%+-]+@"
+            r"(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+"
+            r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?",
             login
         ):
             return "Неверный формат email"
 
         return None
 
-    
     if not re.fullmatch(r"[A-Za-z0-9_]{5,}", login):
         return (
             "Логин должен содержать минимум 5 символов "
