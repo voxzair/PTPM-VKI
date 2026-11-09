@@ -1,0 +1,27 @@
+# Python virtual environment
+venv/
+.venv/
+ENV/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Test cache
+.pytest_cache/
+
+# Runtime logs
+Logs/
+
+# SQLite databases
+*.db
+*.sqlite3
+*.sqlite
+
+# OS and IDE metadata
+.DS_Store
+Thumbs.db
+.directory
