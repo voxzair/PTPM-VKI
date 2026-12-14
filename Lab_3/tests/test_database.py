@@ -1,5 +1,3 @@
-"""Юнит-тесты класса работы с базой данных (SQLite)."""
-
 import unittest
 
 from src.database import RegistrationDatabase

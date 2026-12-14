@@ -1,9 +1,3 @@
-"""Модуль валидации данных регистрации (класс вычислений из ЛР1).
-
-Содержит класс RegistrationValidator с единственным методом validate(),
-который проверяет логин, пароль и подтверждение пароля.
-"""
-
 import re
 
 BLACKLIST = {
@@ -92,7 +86,7 @@ def _check_password(password):
 
 
 class RegistrationValidator:
-    """Класс валидации регистрации: один метод validate()."""
+    "
 
     def validate(self, login, password, confirmation):
         """Проверяет данные регистрации.

@@ -1,5 +1,3 @@
-"""Точка входа: демонстрация работы контроллера в консоли."""
-
 from src.controller import Controller
 from src.database import RegistrationDatabase
 from src.notifier import EmailNotifier

@@ -1,10 +1,3 @@
-"""Интеграционные тесты контроллера.
-
-Проверяют взаимодействие контроллера с валидатором и базой данных.
-Пользовательский ввод и отправка на внешний сервер изолируются
-тестовыми заглушками (unittest.mock.Mock).
-"""
-
 import unittest
 from unittest.mock import Mock
 
@@ -14,7 +7,7 @@ from src.validator import RegistrationValidator
 
 
 def build_controller(db, login, password, confirmation):
-    """Собирает контроллер с заглушками ввода и отправки результата."""
+    
     user_input = Mock()
     user_input.get_input.return_value = (login, password, confirmation)
     notifier = Mock()
