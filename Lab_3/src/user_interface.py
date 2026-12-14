@@ -7,11 +7,11 @@ class UserInputInterface(ABC):
 
     @abstractmethod
     def get_input(self):
-        
+        """Возвращает введённые данные."""
+        raise NotImplementedError
 
 
 class ConsoleUserInput(UserInputInterface):
-   
 
     def get_input(self):
         login = input("Введите логин: ")

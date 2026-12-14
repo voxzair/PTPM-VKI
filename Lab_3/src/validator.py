@@ -86,7 +86,7 @@ def _check_password(password):
 
 
 class RegistrationValidator:
-    "
+    """Валидатор данных регистрации."""
 
     def validate(self, login, password, confirmation):
         """Проверяет данные регистрации.
