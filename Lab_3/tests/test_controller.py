@@ -65,16 +65,25 @@ class TestControllerIntegration(unittest.TestCase):
         controller.run()
         notifier.send.assert_called_once()
 
-    def test_cached_result_skips_validator(self):
-        # Запись в БД уже существует — контроллер берёт результат из кэша,
-        # не пересчитывая его валидатором.
-        self.db.add("student1", "Пароль1!", "Пароль1!", False, "Из кэша")
-        controller, _, _ = build_controller(
-            self.db, "student1", "Пароль1!", "Пароль1!"
-        )
-        result, message = controller.run()
-        self.assertFalse(result)
-        self.assertEqual(message, "Из кэша")
+   def test_cached_result_skips_validator(self):
+    # Запись в БД уже существует — контроллер берёт результат из кэша,
+    # не пересчитывая его валидатором.
+    self.db.add("student1", "Пароль1!", "Пароль1!", False, "Из кэша")
+
+    user_input = Mock()
+    user_input.get_input.return_value = ("student1", "Пароль1!", "Пароль1!")
+    notifier = Mock()
+    validator = Mock()  
+
+    controller = Controller(validator, self.db, user_input, notifier)
+
+    result, message = controller.run()
+
+    self.assertFalse(result)
+    self.assertEqual(message, "Из кэша")
+
+    validator.validate.assert_not_called()  # валидатор НЕ вызывался
+    notifier.send.assert_called_once()      
 
 
 if __name__ == "__main__":
