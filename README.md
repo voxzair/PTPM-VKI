@@ -119,3 +119,18 @@ python -m unittest discover -s tests
 *   [Документация Requests ](https://pythonru.com/biblioteki/kratkoe-rukovodstvo-po-biblioteke-python-requests) — отправка HTTP-запросов, настройка заголовков (`Headers`) и сессий.
 *   [Документация Beautiful Soup 4 (en)](https://beautiful-soup-4.readthedocs.io/en/latest/) — поиск элементов на странице, работа с тегами, атрибутами и CSS-селекторами.
 *   [Документация Beautiful Soup 4 (ru)](https://www.crummy.com/software/BeautifulSoup/bs4/doc.ru/bs4ru.html) — неофициальный перевод руководства BS4 на русский язык.
+
+---
+
+## 🌐 Дополнительно: парсинг реального форума (Hacker News)
+
+Помимо универсального `ForumParser` добавлен парсер реального форума **Hacker News** (`news.ycombinator.com`):
+
+* `src/hackernews.py` — класс `HackerNewsParser(ForumParser)`, извлекающий комментарии из реальных тредов HN (id, автор, текст с сохранением HTML-разметки). Переиспользует `_fetch_html`/`save_to_db` из базового класса.
+* `tests/test_hackernews.py` + `tests/fixtures/hackernews_thread.html` — офлайн-тесты по реальному слепку треда HN (не зависят от сети).
+* `demo_live_parse.py` — живой пример: скачивает реальный тред, сохраняет комментарии в БД и выводит сводку.
+
+Запуск живой демонстрации:
+```bash
+python demo_live_parse.py
+```
