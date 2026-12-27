@@ -83,6 +83,10 @@ class CalculatorControlsTest(BaseCalculatorTest):
     def test_default_state(self):
         self.assertEqual(self.page.get_result_value(), "0")
 
+    def test_power_operation_is_not_available(self):
+        """В Simple Calculator нет операции возведения в степень (**)."""
+        self.assertNotIn("**", self.page.get_available_operations())
+
 
 if __name__ == "__main__":
     import unittest

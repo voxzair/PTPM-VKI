@@ -97,3 +97,8 @@ class CalculatorPage:
         """Возвращает вычисленное значение (часть после '='), например '8'."""
         text = self.get_result_text()
         return text.rsplit("=", 1)[-1].strip()
+
+    def get_available_operations(self) -> list[str]:
+        """Возвращает список текстов операций в выпадающем списке."""
+        select = Select(self._visible(self._SELECT_OPERATION))
+        return [option.text for option in select.options]
